@@ -28,7 +28,7 @@ Near Real Time, this means is there is a slight latency (normally one second) fr
 #### Index  
  An index is a collection of documents that have somewhat similar characteristics. For example, you can have an index for customer data, another index for a product catalog, and yet another index for order data.
 
-#### Type  
+#### Type  ( Deprecatd in 6.0)
  Within an index, you can define one or more types. A type is a logical category/partition of your index whose semantics is completely up to you. In general, a type is defined for documents that have a set of common fields.  For example, let’s assume you run a blogging platform and store all your data in a single index. In this index, you may define a type for user data, another type for blog data, and yet another type for comments data.
 
 #### Document 
@@ -52,9 +52,10 @@ $ elasticsearch       # or use window service
 base url  - http://localhost:9200
 
 #### cat API
-  - /_cat   			--- will use cat api for checking health of cluster
+  - /_cat   			--- will use cat api for checking health of cluster, will show all option for _cat command
   -	/_cat/nodes?v 		---  list of nodes in our cluster
   -	/_cat/indices?v 	--- list of indexes
+  - /_cat/plugins    -- List of plugins
 
 ##### Health Status
    - Green  - Everything Ok
@@ -91,7 +92,7 @@ base url  - http://localhost:9200
 
 #### Update
 
-    $ curl -XPOST 'localhost:9200/customer/external/1/_update?pretty&pretty' -H 'Content-Type: application/json' -d'
+    $ curl -XPOST 'customer/external/1/_update?pretty&pretty' -H 'Content-Type: application/json' -d'
     {
       "doc": { "name": "Jane Doe" }
     }
@@ -280,6 +281,7 @@ Note that we set `size=0` to not show search hits because we only want to see th
 ##### Plugin Example
 
 - x-pack
+- head
 - Marvel - https://www.elastic.co/downloads/marvel
 
 #### Default Password
@@ -300,5 +302,11 @@ https://www.elastic.co/downloads/kibana
 >  Open source centralized logging manager
 
 
+
+# Client
+- Elasticsearch.Net
+- NEST
+
+Elasticsearch.Net is a very low level, dependency free.
 
 

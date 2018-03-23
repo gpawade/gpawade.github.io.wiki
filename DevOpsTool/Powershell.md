@@ -68,3 +68,29 @@ Set-ItemProperty "IIS:\AppPools\MyAppPool" -name "failure" -Value @{
 }
 ```
 
+
+
+
+# Funciton
+
+Creating funciton in file
+``` myfunc.ps1
+
+function Get-MyResult{
+    param($a, $b)
+
+    Write-Host "param are $a and $b
+}
+
+```
+
+##### Call function in another script
+
+```powershell
+
+. c:\myfunc.ps1
+
+Get-MyResult -a 12 -b 324
+
+```
+

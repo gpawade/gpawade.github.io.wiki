@@ -56,3 +56,21 @@ hooks:
 
 
 ```
+
+## AWS Cli
+
+	# Deployment
+	aws deploy create-deployment --application-name "PCI-HotelEngine" --deployment-group-name "uat" --description "Test deploymnet" --profile voyagercont --s3-location bucket=continuityreleases,bundleType=zip,key=ActivityEngine/ActivityEngine.5.35.9.zip --output text
+
+	# wait for deployment successfull
+	aws deploy wait deployment-successful --deployment-id "d-3TZNTYXIR" --profile voyagercont
+
+
+	aws deploy get-application --application-name "PCI-HotelEngine" --profile voyagercont
+
+
+	# Shell command for create deployment & wait
+	aws deploy wait deployment-successful  --profile voyagercont --deployment-id `aws deploy create-deployment --application-name "PCI-HotelEngine" --deployment-group-name "uat" --description "Test deploymnet" --profile voyagercont --s3-location bucket=continuityreleases,bundleType=zip,key=ActivityEngine/ActivityEngine.5.35.9.zip --output text`
+
+
+
